@@ -3,144 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ScanSite — Free Website Security Scanner by Nayon Ahamed (NayonCodeX)</title>
-<meta name="description" content="ScanSite: free website security scanner app by Nayon Ahamed (NayonCodeX). Check HTTPS, SSL, security headers, DNS, SPF/DMARC, SEO score, domain expiry — 40 features, Bangla + English.">
-<meta name="keywords" content="ScanSite, website security scanner, SSL checker, security headers, DNS lookup, SEO score, Nayon Ahamed, NayonCodeX">
+<title>ScanSite — Free Website Security Scanner Website by Nayon Ahamed (NayonCodeX)</title>
+<meta name="description" content="ScanSite website: free website security scanner by Nayon Ahamed (NayonCodeX). Check HTTPS, SSL, security headers, DNS, SPF/DMARC, SEO score, domain expiry, subdomains, blacklist — 40 features in browser, Bangla + English, no install.">
+<meta name="keywords" content="ScanSite, website security scanner, SSL checker, security headers checker, DNS lookup, SPF DMARC checker, SEO score, subdomain finder, Nayon Ahamed, NayonCodeX">
 <meta name="author" content="Nayon Ahamed (NayonCodeX)">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ScanSite — Free Website Security Scanner">
-<meta property="og:description" content="40-feature website security scanner by Nayon Ahamed (NayonCodeX). SSL, headers, DNS, SEO score.">
+<meta property="og:description" content="40-feature website security scanner website by Nayon Ahamed (NayonCodeX). No install — runs in browser.">
 <meta property="og:url" content="https://nayoncodex.github.io/scansite/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://nayoncodex.github.io/scansite/">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <meta name="theme-color" content="#010402">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScanSite","applicationCategory":"SecurityApplication","operatingSystem":"Android, Web","author":{"@type":"Person","name":"Nayon Ahamed","url":"https://github.com/NayonCodeX"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ScanSite","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://nayoncodex.github.io/scansite/","author":{"@type":"Person","name":"Nayon Ahamed","url":"https://github.com/NayonCodeX"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#010402;--panel:rgba(0,20,8,.72);--line:rgba(0,255,102,.35);--txt:#d8ffe4;--mut:#7fd6a0;--grn:#00ff66;--cyn:#00e5ff;--red:#ff3355}
+:root{--bg:#010402;--panel:rgba(0,20,8,.74);--line:rgba(0,255,102,.35);--txt:#d8ffe4;--mut:#7fd6a0;--grn:#00ff66;--cyn:#00e5ff;--red:#ff3355;--yel:#ffcc00}
 body{font-family:ui-monospace,'Cascadia Mono','Courier New',monospace,system-ui,sans-serif;background:#010402;color:var(--txt);min-height:100vh;padding:18px 14px 40px;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(700px 420px at 50% -5%,rgba(0,255,102,.16),transparent 65%),radial-gradient(600px 400px at 90% 30%,rgba(0,229,255,.10),transparent 60%)}
-#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.16;z-index:0;pointer-events:none}
-body.light{--bg:#eaffef;--panel:rgba(255,255,255,.88);--line:rgba(0,140,60,.4);--txt:#062b14;--mut:#1d6b3a;background:#eaffef}
-body.light #matrix{opacity:.07}
-main{max-width:860px;margin:auto;position:relative;z-index:2}
-nav{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 16px;border-bottom:1px dashed var(--line);margin-bottom:8px}
+#matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.15;z-index:0;pointer-events:none}
+body.light{--panel:rgba(255,255,255,.9);--line:rgba(0,140,60,.4);--txt:#062b14;--mut:#1d6b3a;background:#eaffef}
+body.light #matrix{opacity:.06}
+main{max-width:920px;margin:auto;position:relative;z-index:2}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 2px 16px;border-bottom:1px dashed var(--line);margin-bottom:8px}
 .logo{font-weight:900;font-size:23px;letter-spacing:1px;color:var(--grn);text-shadow:0 0 12px rgba(0,255,102,.8)}
-.logo span{color:var(--cyn);text-shadow:0 0 12px rgba(0,229,255,.8)}
-.iconbtn{background:#000;border:1px solid var(--line);color:var(--grn);border-radius:4px;padding:9px 13px;cursor:pointer;font:inherit;font-size:14px;box-shadow:0 0 10px rgba(0,255,102,.25)}
+.logo span{color:var(--cyn)}
+.navbtns{display:flex;gap:8px}
+.iconbtn{background:#000;border:1px solid var(--line);color:var(--grn);border-radius:4px;padding:9px 13px;cursor:pointer;font:inherit;font-size:14px}
 body.light .iconbtn{background:#fff}
-.termbar{display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.75);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 14px;font-size:13px;color:var(--mut)}
-body.light .termbar{background:#0a1f10;color:#9fe8b8}
+.termbar{display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.78);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 14px;font-size:13px;color:var(--mut)}
 .dot{width:11px;height:11px;border-radius:50%}
-.hero{text-align:center;padding:28px 12px 14px;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--panel);box-shadow:0 0 28px rgba(0,255,102,.18),inset 0 0 40px rgba(0,255,102,.05);animation:up .5s ease both}
-.prompt{color:var(--cyn);font-size:14px;text-align:left;max-width:640px;margin:0 auto 10px;word-break:break-all}
-.cursor{display:inline-block;width:9px;height:16px;background:var(--grn);vertical-align:-2px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--grn)}
+.hero{text-align:center;padding:28px 12px 18px;border:1px solid var(--line);border-radius:0 0 8px 8px;background:var(--panel);box-shadow:0 0 28px rgba(0,255,102,.18)}
+.prompt{color:var(--cyn);font-size:14px;text-align:left;max-width:660px;margin:0 auto 10px;word-break:break-all}
+.cursor{display:inline-block;width:9px;height:16px;background:var(--grn);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 .hero .shield{font-size:54px;filter:drop-shadow(0 0 18px rgba(0,255,102,.85));animation:float 3.5s ease-in-out infinite}
 h1{font-size:clamp(32px,8vw,52px);font-weight:900;line-height:1.15;margin:10px 0;color:#eaffef;text-shadow:0 0 18px rgba(0,255,102,.55)}
 body.light h1{color:#062b14}
-h1 .g{color:var(--grn);text-shadow:0 0 16px rgba(0,255,102,.95),0 0 42px rgba(0,255,102,.5)}
-.sub{color:var(--mut);font-size:15.5px;line-height:1.7;max-width:640px;margin:auto}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 6px}
+h1 .g{color:var(--grn)}
+.sub{color:var(--mut);font-size:15.5px;line-height:1.7;max-width:680px;margin:auto}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
 .badge{background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:3px;padding:6px 12px;font-size:13px;color:var(--cyn)}
 body.light .badge{background:#fff}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;margin:18px 0;box-shadow:0 0 22px rgba(0,255,102,.14),inset 0 0 30px rgba(0,255,102,.04);animation:up .5s ease both;position:relative}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px;margin:18px 0;box-shadow:0 0 22px rgba(0,255,102,.14);position:relative}
 .card::before{content:"";position:absolute;top:-1px;left:-1px;width:16px;height:16px;border-top:2px solid var(--cyn);border-left:2px solid var(--cyn)}
 .card::after{content:"";position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;border-bottom:2px solid var(--cyn);border-right:2px solid var(--cyn)}
+h2{font-size:21px;margin-bottom:6px;color:var(--grn);text-shadow:0 0 10px rgba(0,255,102,.6)}
 .scanrow{display:flex;gap:10px;flex-wrap:wrap}
-.scanrow input{flex:1;min-width:210px;padding:16px;border-radius:4px;border:1px solid var(--line);background:#000;color:var(--grn);font:inherit;font-size:16px;outline:none;caret-color:var(--grn)}
-body.light .scanrow input{background:#fff;color:#046b2c}
-.scanrow input::placeholder{color:#3f8f5c}
-.scanrow input:focus{border-color:var(--grn);box-shadow:0 0 0 2px rgba(0,255,102,.3),0 0 18px rgba(0,255,102,.35)}
-.btn{border:1px solid var(--grn);cursor:pointer;border-radius:4px;padding:16px 24px;font:inherit;font-size:16px;font-weight:900;letter-spacing:.5px;color:#001505;background:linear-gradient(90deg,var(--grn),#7dff9e);box-shadow:0 0 20px rgba(0,255,102,.5);transition:transform .15s,box-shadow .15s;text-transform:uppercase}
-.btn:hover{box-shadow:0 0 30px rgba(0,255,102,.85)}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.6}
+input{flex:1;min-width:200px;padding:15px;border-radius:4px;border:1px solid var(--line);background:#000;color:var(--grn);font:inherit;font-size:16px;outline:none;caret-color:var(--grn)}
+body.light input{background:#fff;color:#046b2c}
+input::placeholder{color:#3f8f5c}
+input:focus{border-color:var(--grn);box-shadow:0 0 0 2px rgba(0,255,102,.3)}
+.btn{border:1px solid var(--grn);cursor:pointer;border-radius:4px;padding:15px 22px;font:inherit;font-size:15px;font-weight:900;color:#001505;background:linear-gradient(90deg,var(--grn),#7dff9e);box-shadow:0 0 18px rgba(0,255,102,.45);text-transform:uppercase}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.6}
+.btn2{background:#000;color:var(--grn);border:1px solid var(--line);cursor:pointer;border-radius:4px;padding:11px 15px;font:inherit;font-size:14px}
+body.light .btn2{background:#fff}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .note{color:var(--mut);font-size:13.5px;line-height:1.65;margin-top:12px}
+.warn{color:var(--yel)}
 #result{display:none}
-.scorewrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.scorewrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:20px}
 .ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--grn) calc(var(--p)*1%),rgba(0,255,102,.12) 0);box-shadow:0 0 34px rgba(0,255,102,.5)}
 .ring i{width:102px;height:102px;border-radius:50%;background:#010a04;display:grid;place-items:center;font-style:normal;text-align:center}
 body.light .ring i{background:#eaffef}
-.ring b{font-size:32px;display:block;line-height:1;color:var(--grn);text-shadow:0 0 12px rgba(0,255,102,.8)}
+.ring b{font-size:32px;display:block;line-height:1;color:var(--grn)}
 .ring small{color:var(--mut);font-size:12px}
-.grade{font-size:15px;color:var(--mut);line-height:1.7}
-.grade b{color:var(--cyn);font-size:19px}
+.grade{font-size:15px;color:var(--mut);line-height:1.7}.grade b{color:var(--cyn);font-size:19px}
 .rows{margin-top:16px;display:grid;gap:9px}
-.row{display:flex;justify-content:space-between;gap:12px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-left:3px solid var(--grn);border-radius:3px;padding:12px 15px;font-size:14.5px;animation:up .4s ease both}
-body.light .row{background:rgba(255,255,255,.85)}
-.row span:last-child{color:var(--cyn);text-align:right;word-break:break-all}
-h2{font-size:22px;margin-bottom:6px;color:var(--grn);text-shadow:0 0 10px rgba(0,255,102,.6);letter-spacing:.5px}
+.row{display:flex;justify-content:space-between;gap:12px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-left:3px solid var(--grn);border-radius:3px;padding:12px 15px;font-size:14px}
+body.light .row{background:rgba(255,255,255,.88)}
+.row.bad{border-left-color:var(--red)} .row.mid{border-left-color:var(--yel)}
+.row span:last-child{color:var(--cyn);text-align:right;word-break:break-all;max-width:58%}
+.guide{margin-top:14px;display:grid;gap:8px}
+.guide div{background:rgba(0,0,0,.55);border:1px dashed var(--line);border-radius:3px;padding:11px 14px;font-size:14px;line-height:1.6}
+body.light .guide div{background:rgba(255,255,255,.88)}
 .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin-top:14px}
-.feat{background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:4px;padding:16px;font-size:14px;line-height:1.5;transition:transform .15s,box-shadow .15s}
-body.light .feat{background:rgba(255,255,255,.85)}
-.feat:hover{transform:translateY(-3px);box-shadow:0 0 16px rgba(0,255,102,.35);border-color:var(--grn)}
-.feat .e{font-size:24px;display:block;margin-bottom:7px;filter:drop-shadow(0 0 8px rgba(0,255,102,.6))}
+.feat{background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:4px;padding:15px;font-size:13.5px;line-height:1.5;cursor:pointer}
+body.light .feat{background:rgba(255,255,255,.88)}
+.feat:hover{border-color:var(--grn);box-shadow:0 0 14px rgba(0,255,102,.35)}
+.feat .e{font-size:23px;display:block;margin-bottom:6px}
 .feat small{color:var(--mut);display:block;margin-top:3px}
-.dl{text-align:center}
-.dl .btn{display:inline-block;text-decoration:none;margin-top:12px}
-a{color:var(--cyn)}
+.feat .n{color:var(--cyn);font-size:11px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.tool{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:6px;padding:17px}
+body.light .tool{background:rgba(255,255,255,.88)}
+.tool h3{color:var(--cyn);font-size:16px;margin-bottom:8px}
+.tool p{color:var(--mut);font-size:13px;line-height:1.6;margin-bottom:11px}
+.tool .out{margin-top:11px;font-size:13px;line-height:1.7;word-break:break-all;max-height:220px;overflow:auto}
 .hist{display:grid;gap:8px;margin-top:12px}
-.hist div{display:flex;justify-content:space-between;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-size:14px;cursor:pointer}
-body.light .hist div{background:rgba(255,255,255,.85)}
+.hist div{display:flex;justify-content:space-between;gap:10px;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-size:14px;cursor:pointer}
+body.light .hist div{background:rgba(255,255,255,.88)}
+canvas#chart{width:100%;height:150px;margin-top:12px;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:4px}
+a{color:var(--cyn)}
 footer{text-align:center;color:var(--mut);font-size:14px;line-height:1.9;padding:14px 0 4px;border-top:1px dashed var(--line);margin-top:8px}
 .spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(0,0,0,.3);border-top-color:#001505;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes sp{to{transform:rotate(360deg)}}
-@keyframes blink{50%{opacity:0}}
+@keyframes sp{to{transform:rotate(360deg)}} @keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}#matrix{display:none}}
-@media(max-width:560px){.card{padding:17px}.btn{width:100%}.scorewrap{justify-content:center;text-align:center}}
+@media(max-width:560px){.card{padding:16px}.btn{width:100%}.scorewrap{justify-content:center;text-align:center}.row{flex-direction:column}.row span:last-child{text-align:left;max-width:100%}}
 </style>
 </head>
 <body>
 <main>
 <nav><div class="logo">&gt;_ Scan<span>Site</span></div>
-<button class="iconbtn" onclick="document.body.classList.toggle('light')" aria-label="Theme">🌙 / ☀️</button></nav>
+<div class="navbtns">
+<button class="iconbtn" id="langbtn" onclick="toggleLang()">EN</button>
+<button class="iconbtn" onclick="document.body.classList.toggle('light')" aria-label="Theme">🌙/☀️</button>
+</div></nav>
 
-<div class="termbar"><span class="dot" style="background:#ff3355"></span><span class="dot" style="background:#ffcc00"></span><span class="dot" style="background:#00ff66"></span><span>nayoncodex@scansite: ~/security</span></div>
+<div class="termbar"><span class="dot" style="background:#ff3355"></span><span class="dot" style="background:#ffcc00"></span><span class="dot" style="background:#00ff66"></span><span>nayoncodex@scansite: ~/security — website edition, no install</span></div>
 <section class="hero">
 <p class="prompt">$ ./scansite --check your-website <span class="cursor"></span></p>
 <div class="shield">🛡️</div>
-<h1>তোমার ওয়েবসাইট<br><span class="g">কতটা নিরাপদ?</span></h1>
-<p class="sub">নিজের ওয়েবসাইটের পাবলিক সিকিউরিটি চেক করো এক ক্লিকে — SSL, Headers, DNS, SEO স্কোরসহ <b>৪০টা ফিচার</b>।<br>Free Website Security Scanner — Bangla + English.</p>
-<div class="badges"><span class="badge">🔒 SSL Checker</span><span class="badge">🧱 Security Headers</span><span class="badge">🌐 DNS Lookup</span><span class="badge">📈 SEO Score</span><span class="badge">🆓 সম্পূর্ণ ফ্রি</span></div>
+<h1><span data-bn="তোমার ওয়েবসাইট" data-en="Is your website">তোমার ওয়েবসাইট</span><br><span class="g" data-bn="কতটা নিরাপদ?" data-en="really secure?">কতটা নিরাপদ?</span></h1>
+<p class="sub" data-bn="ইনস্টল ছাড়াই ব্রাউজারেই নিজের ওয়েবসাইটের পাবলিক সিকিউরিটি চেক — SSL, Headers, DNS, SEO স্কোরসহ ৪০টা ফিচার।" data-en="Check your website's public security right in the browser — SSL, headers, DNS, SEO score and 40 features. No install.">ইনস্টল ছাড়াই ব্রাউজারেই নিজের ওয়েবসাইটের পাবলিক সিকিউরিটি চেক — SSL, Headers, DNS, SEO স্কোরসহ ৪০টা ফিচার।</p>
+<div class="badges"><span class="badge">🔒 SSL</span><span class="badge">🧱 Headers</span><span class="badge">🌐 DNS</span><span class="badge">📈 SEO</span><span class="badge">🆓 Free</span><span class="badge">💻 Website — no app</span></div>
 </section>
 
-<section class="card">
+<section class="card" id="scanner">
+<h2>&gt;_ 🔍 <span data-bn="ফুল স্ক্যান" data-en="Full Scan">ফুল স্ক্যান</span></h2>
 <div class="scanrow">
-<input id="u" placeholder="তোমার সাইটের ঠিকানা — example.com" autocomplete="off" onkeydown="if(event.key==='Enter')scan()">
-<button class="btn" id="go" onclick="scan()">🔍 স্ক্যান করো</button>
+<input id="u" placeholder="example.com" autocomplete="off" onkeydown="if(event.key==='Enter')scan()">
+<button class="btn" id="go" onclick="scan()">🔍 <span data-bn="স্ক্যান করো" data-en="Scan">স্ক্যান করো</span></button>
 </div>
-<p class="note">⚠️ শুধু নিজের / অনুমতিপ্রাপ্ত সাইট স্ক্যান করো। বাইরে থেকে পাবলিক তথ্যই দেখা যায় — সার্ভারের ভিতরের দুর্বলতা ধরা যায় না। কোনো ভুয়া ডেটা দেখানো হয় না।</p>
+<p class="note">⚠️ <span data-bn="শুধু নিজের / অনুমতিপ্রাপ্ত সাইট স্ক্যান করো। বাইরে থেকে পাবলিক তথ্যই দেখা যায় — সার্ভারের ভিতরের দুর্বলতা, পোর্ট স্ক্যান বা TLS ভার্সনের মতো কিছু চেক ব্রাউজার থেকে সম্ভব নয়, সেগুলো সৎভাবে 'ব্রাউজারে সম্ভব নয়' বলে দেখানো হয়। কোনো ভুয়া ডেটা নয় — চেক ব্যর্থ হলে সরাসরি বলা হয়।" data-en="Scan only your own / authorized sites. Only public data is visible from outside — some checks (server internals, port scans, TLS version) are impossible from a browser and are honestly marked as such. No fake data — failed checks say so.">শুধু নিজের / অনুমতিপ্রাপ্ত সাইট স্ক্যান করো। বাইরে থেকে পাবলিক তথ্যই দেখা যায় — সার্ভারের ভিতরের দুর্বলতা, পোর্ট স্ক্যান বা TLS ভার্সনের মতো কিছু চেক ব্রাউজার থেকে সম্ভব নয়, সেগুলো সৎভাবে 'ব্রাউজারে সম্ভব নয়' বলে দেখানো হয়। কোনো ভুয়া ডেটা নয় — চেক ব্যর্থ হলে সরাসরি বলা হয়।</span></p>
 <div id="result">
-<div class="scorewrap" style="margin-top:20px">
-<div class="ring" id="ring" style="--p:0"><i><span><b id="pct">0</b><small>/ 100 স্কোর</small></span></i></div>
-<div class="grade"><b id="host"></b><br><span id="grade"></span><br><span id="when"></span></div>
+<div class="scorewrap">
+<div class="ring" id="ring" style="--p:0"><i><span><b id="pct">0</b><small>/ 100</small></span></i></div>
+<div class="grade"><b id="host"></b><br><span id="grade"></span><br><span id="when"></span><br><span id="partial"></span></div>
 </div>
 <div class="rows" id="rows"></div>
-<p class="note">ওয়েব সংস্করণে ব্রাউজারের CORS সীমার কারণে কিছু চেক আংশিক — পূর্ণ ৪০ ফিচারের জন্য Android অ্যাপ ব্যবহার করো।</p>
+<h2 style="margin-top:20px">&gt;_ 🛠️ <span data-bn="ঠিক করার গাইড" data-en="Fix Guide">ঠিক করার গাইড</span></h2>
+<div class="guide" id="guide"></div>
+<div class="btnrow">
+<button class="btn2" onclick="exportPDF()">📄 PDF</button>
+<button class="btn2" onclick="exportCSV()">📊 CSV</button>
+<button class="btn2" onclick="shareResult()">🔗 <span data-bn="শেয়ার" data-en="Share">শেয়ার</span></button>
+<button class="btn2" id="favbtn" onclick="toggleFav()">⭐ <span data-bn="ফেভারিট" data-en="Favorite">ফেভারিট</span></button>
+<button class="btn2" id="autobtn" onclick="toggleAuto()">🔁 <span data-bn="অটো রি-স্ক্যান (১০ মিনিট)" data-en="Auto rescan (10 min)">অটো রি-স্ক্যান (১০ মিনিট)</span></button>
+<button class="btn2" onclick="enableNotify()">🔔 <span data-bn="নোটিফিকেশন" data-en="Notifications">নোটিফিকেশন</span></button>
+</div>
 </div>
 </section>
 
 <section class="card">
-<h2>&gt;_ ✨ ৪০টা ফিচার</h2>
-<p class="note">Android অ্যাপে সবগুলো, ওয়েবে মূল চেকগুলো।</p>
+<h2>&gt;_ 🧰 <span data-bn="ওয়েব টুলস" data-en="Web Tools">ওয়েব টুলস</span></h2>
+<p class="note" data-bn="প্রতিটা টুল আলাদাভাবেও চালানো যায় — উপরের স্ক্যানের ডোমেইনই ব্যবহার হবে, চাইলে বদলে নাও।" data-en="Each tool also runs on its own — it uses the domain above; change it anytime.">প্রতিটা টুল আলাদাভাবেও চালানো যায় — উপরের স্ক্যানের ডোমেইনই ব্যবহার হবে, চাইলে বদলে নাও।</p>
+<div class="tools">
+<div class="tool"><h3>🌐 DNS Lookup</h3><p>A, AAAA, MX, TXT, NS, CNAME, SOA, CAA — Google DNS-over-HTTPS দিয়ে রিয়েল রেকর্ড।</p><button class="btn2" onclick="toolDNS()">▶ DNS চেক</button><div class="out" id="out-dns"></div></div>
+<div class="tool"><h3>📇 WHOIS / RDAP</h3><p>রেজিস্ট্রার, তৈরি ও মেয়াদ শেষের তারিখ, নেমসার্ভার, স্ট্যাটাস।</p><button class="btn2" onclick="toolWHOIS()">▶ WHOIS চেক</button><div class="out" id="out-whois"></div></div>
+<div class="tool"><h3>🔎 Subdomain Finder</h3><p>Certificate Transparency (crt.sh) পাবলিক লগ থেকে সাবডোমেইন লিস্ট।</p><button class="btn2" onclick="toolSubs()">▶ সাবডোমেইন খুঁজো</button><div class="out" id="out-subs"></div></div>
+<div class="tool"><h3>🚫 Blacklist Check</h3><p>সার্ভার IP Spamhaus DNSBL-এ আছে কিনা যাচাই।</p><button class="btn2" onclick="toolBlacklist()">▶ ব্ল্যাকলিস্ট চেক</button><div class="out" id="out-bl"></div></div>
+<div class="tool"><h3>📍 Server Location</h3><p>IP থেকে দেশ/শহর/ISP (ipapi পাবলিক ডেটা)।</p><button class="btn2" onclick="toolGeo()">▶ লোকেশন চেক</button><div class="out" id="out-geo"></div></div>
+<div class="tool"><h3>⚖️ Site Compare</h3><p>দুই সাইটের স্কোর পাশাপাশি তুলনা।</p><input id="cmp2" placeholder="দ্বিতীয় সাইট — example.org" style="margin-bottom:10px"><button class="btn2" onclick="toolCompare()">▶ তুলনা করো</button><div class="out" id="out-cmp"></div></div>
+</div>
+</section>
+
+<section class="card">
+<h2>&gt;_ ✨ <span data-bn="৪০টা ফিচার — সব ওয়েবসাইটেই" data-en="40 Features — all on the website">৪০টা ফিচার — সব ওয়েবসাইটেই</span></h2>
 <div class="feats" id="feats"></div>
 </section>
 
-<section class="card dl">
-<h2>&gt;_ 📱 Android অ্যাপ ডাউনলোড</h2>
-<p class="note">পূর্ণ ৪০ ফিচার, PDF/CSV রিপোর্ট, হিস্ট্রি, নোটিফিকেশন — সব ফোনেই।</p>
-<a class="btn" href="https://github.com/NayonCodeX/scansite/releases/tag/v1.0.0">⬇️ Download v1.0.0</a>
-</section>
-
 <section class="card" id="histcard" style="display:none">
-<h2>&gt;_ 🕘 আগের স্ক্যান</h2>
+<h2>&gt;_ 🕘 <span data-bn="হিস্ট্রি, ফেভারিট ও গ্রাফ" data-en="History, Favorites & Graph">হিস্ট্রি, ফেভারিট ও গ্রাফ</span></h2>
+<canvas id="chart" width="800" height="150"></canvas>
+<div class="hist" id="favs"></div>
 <div class="hist" id="hist"></div>
+<div class="btnrow"><button class="btn2" onclick="clearHist()">🗑️ <span data-bn="হিস্ট্রি মুছো" data-en="Clear history">হিস্ট্রি মুছো</span></button></div>
+<p class="note" data-bn="অফলাইন মোড: একবার লোড হলে হিস্ট্রি/ফেভারিট অফলাইনেও দেখা যায় (service worker)। নতুন স্ক্যানে ইন্টারনেট লাগবে।" data-en="Offline mode: history/favorites stay viewable offline (service worker). New scans need internet.">অফলাইন মোড: একবার লোড হলে হিস্ট্রি/ফেভারিট অফলাইনেও দেখা যায় (service worker)। নতুন স্ক্যানে ইন্টারনেট লাগবে।</p>
 </section>
 
 <footer>
@@ -148,11 +180,11 @@ footer{text-align:center;color:var(--mut);font-size:14px;line-height:1.9;padding
 Made by <b style="color:var(--txt)">Nayon Ahamed (NayonCodeX)</b><br>
 GitHub: <a href="https://github.com/NayonCodeX">github.com/NayonCodeX</a> ·
 Facebook: <a href="https://www.facebook.com/NayonAhamedOfficial">facebook.com/NayonAhamedOfficial</a><br>
-ScanSite v1.0.0 · শুধু নিজের সাইটের সুরক্ষা যাচাইয়ের জন্য
+ScanSite Website Edition · <span data-bn="শুধু নিজের সাইটের সুরক্ষা যাচাইয়ের জন্য" data-en="For checking your own site's security only">শুধু নিজের সাইটের সুরক্ষা যাচাইয়ের জন্য</span>
 </footer>
 </main>
 <script>
-// Matrix rain (light: low fps, pauses when tab hidden, off for reduced-motion)
+// Matrix rain (light)
 (function(){try{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.id='matrix';c.setAttribute('aria-hidden','true');
@@ -170,53 +202,192 @@ if(drops[i]*18>c.height&&Math.random()>.976)drops[i]=0;drops[i]++}}
 requestAnimationFrame(tick);
 }catch(e){}})();
 
-const F=[["🔒","HTTPS / SSL","সার্টিফিকেট ও মেয়াদ"],["🧱","Security Headers","৬টা হেডার চেক"],["🏆","স্কোর ও গ্রেড","0–100, A–F"],["📅","ডোমেইন মেয়াদ","RDAP / WHOIS"],["🌐","DNS রেকর্ড","A, TXT, MX"],["📧","SPF / DMARC","ইমেইল সিকিউরিটি"],["📈","SEO স্কোর","মেটা ও টাইটেল"],["⚡","স্পিড চেক","রেসপন্স টাইম"],["🍪","কুকি সিকিউরিটি","Secure / HttpOnly"],["↪️","রিডাইরেক্ট চেইন","লুপ ধরা"],["📱","মোবাইল-ফ্রেন্ডলি","Viewport চেক"],["🚫","ব্ল্যাকলিস্ট","Spamhaus চেক"],["🛡️","WAF / CDN","ডিটেকশন"],["🔌","ওপেন পোর্ট","শুধু নিজের সাইট"],["📄","PDF / CSV রিপোর্ট","ডাউনলোড"],["⚖️","সাইট তুলনা","দুই সাইট পাশাপাশি"],["🕘","হিস্ট্রি ও ফেভারিট","সেভ করা স্ক্যান"],["🔔","নোটিফিকেশন","মেয়াদ অ্যালার্ট"],["🌙","ডার্ক / লাইট","থিম"],["🇧🇩","বাংলা / English","দুই ভাষা"]];
-document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');
-async function doh(n,t){try{let r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(n)}&type=${t}`);let j=await r.json();return (j.Answer||[]).map(a=>a.data)}catch(e){return[]}}
-function row(icon,label,val,ok){return `<div class="row"><span>${ok===true?'✅':ok===false?'❌':icon} ${label}</span><span>${val}</span></div>`}
-async function scan(){
-let host=document.getElementById('u').value.trim().replace(/^https?:\/\//,'').split('/')[0].toLowerCase();
-let go=document.getElementById('go');
-if(!host||!host.includes('.')){alert('সঠিক সাইটের ঠিকানা দাও — যেমন example.com');return}
-go.disabled=true;go.innerHTML='<span class="spin"></span> স্ক্যান চলছে…';
-let rows=[],score=0,max=0;
-let t0=performance.now();
-try{await fetch('https://'+host,{mode:'no-cors'});rows.push(row('🔒','HTTPS','পৌঁছানো যাচ্ছে',true));score+=10}
-catch(e){rows.push(row('🔒','HTTPS','পৌঁছানো যায়নি',false))}max+=10;
-rows.push(row('⏱️','Speed',Math.round(performance.now()-t0)+'ms (আনুমানিক)'));
-let a=await doh(host,'A');rows.push(row('🌐','DNS A',a.join(', ')||'নেই',!!a.length));if(a.length)score+=3;max+=3;
-let mx=await doh(host,'MX');rows.push(row('📬','DNS MX',mx.length?mx.length+'টা রেকর্ড':'নেই'));
-let txt=await doh(host,'TXT');let spf=txt.some(x=>x.includes('v=spf1'));
-rows.push(row('📧','SPF',spf?'আছে':'নেই',spf));if(spf)score+=3;max+=3;
-let dm=await doh('_dmarc.'+host,'TXT');let d=dm.some(x=>x.includes('v=DMARC1'));
-rows.push(row('📧','DMARC',d?'আছে':'নেই',d));if(d)score+=3;max+=3;
-try{let r=await fetch('https://rdap.org/domain/'+host.replace(/^www\./,''));let j=await r.json();
-let exp=(j.events||[]).find(e=>e.eventAction==='expiration');
-rows.push(row('📅','Domain expiry',exp?new Date(exp.eventDate).toLocaleDateString('bn-BD'):'অজানা'))}
-catch(e){rows.push(row('📅','Domain expiry','তথ্য পাওয়া যায়নি'))}
+let LANG=localStorage.getItem('lang')||'bn';
+function applyLang(){document.querySelectorAll('[data-bn]').forEach(e=>e.textContent=e.dataset[LANG]);document.getElementById('langbtn').textContent=LANG==='bn'?'EN':'বাংলা';document.documentElement.lang=LANG}
+function toggleLang(){LANG=LANG==='bn'?'en':'bn';localStorage.setItem('lang',LANG);applyLang()}
+applyLang();
+
+const F=[["🔒","HTTPS / SSL","সার্টিফিকেট আছে কিনা"],["📅","SSL মেয়াদ","CT লগ থেকে শেষ তারিখ"],["🧱","Security Headers","৬টা হেডার (পাবলিক API)"],["🏆","স্কোর 0–100","সব চেক মিলিয়ে"],["🎓","গ্রেড A–F","সহজ রেজাল্ট"],["🛠️","বাংলা গাইড","কী ঠিক করতে হবে"],["📅","ডোমেইন মেয়াদ","RDAP থেকে"],["📇","WHOIS","রেজিস্ট্রার ও তারিখ"],["⏱️","আপটাইম চেক","পৌঁছানো যায় কিনা"],["⚡","স্পিড","রেসপন্স টাইম"],["📈","SEO স্কোর","টাইটেল/মেটা/H1"],["📱","মোবাইল-ফ্রেন্ডলি","Viewport মেটা"],["🍪","কুকি ফ্ল্যাগ","Secure/HttpOnly/SameSite"],["↪️","রিডাইরেক্ট","Location হেডার"],["🌐","DNS রেকর্ড","A/AAAA/MX/TXT/NS"],["📧","SPF","ইমেইল স্পুফিং রোধ"],["📧","DMARC","ইমেইল পলিসি"],["🔐","DNSSEC / CAA","DS ও CAA রেকর্ড"],["🚫","ব্ল্যাকলিস্ট","Spamhaus DNSBL"],["🔎","সাবডোমেইন","crt.sh পাবলিক লগ"],["📍","সার্ভার লোকেশন","দেশ/শহর/ISP"],["🧩","টেকনোলজি","Server/হেডার থেকে"],["🛡️","WAF ডিটেক্ট","Cloudflare ইত্যাদি"],["🚀","CDN ডিটেক্ট","CNAME/হেডার থেকে"],["🖼️","Mixed Content","http রিসোর্স খোঁজা"],["📧","ইমেইল এক্সপোজার","পেজে পাবলিক ইমেইল"],["🤖","robots.txt","আছে কিনা"],["🗺️","sitemap.xml","আছে কিনা"],["🔌","ওপেন পোর্ট","ব্রাউজারে সম্ভব নয়"],["🔑","TLS ভার্সন","ব্রাউজারে সম্ভব নয়"],["📄","PDF রিপোর্ট","প্রিন্ট/সেভ"],["📊","CSV এক্সপোর্ট","স্প্রেডশিট"],["⚖️","সাইট তুলনা","দুই সাইট"],["🕘","হিস্ট্রি","আগের স্ক্যান"],["⭐","ফেভারিট","পছন্দের সাইট"],["🔗","শেয়ার","লিংক/রেজাল্ট"],["🔁","অটো রি-স্ক্যান","১০ মিনিট পরপর"],["🔔","নোটিফিকেশন","কম স্কোর/মেয়াদ"],["📉","গ্রাফ","স্কোরের ধারা"],["🌙","থিম + ভাষা + অফলাইন","ডার্ক/লাইট, বাংলা/EN"]];
+document.getElementById('feats').innerHTML=F.map((f,i)=>`<div class="feat" onclick="document.getElementById('scanner').scrollIntoView({behavior:'smooth'})"><span class="n">#${i+1}</span><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cleanHost(v){return (v||'').trim().replace(/^https?:\/\//,'').split('/')[0].split(':')[0].toLowerCase()}
+function getHost(){let h=cleanHost(document.getElementById('u').value);if(!h||!h.includes('.')){alert(LANG==='bn'?'সঠিক সাইটের ঠিকানা দাও — যেমন example.com':'Enter a valid site — e.g. example.com');return null}return h}
+async function fetchT(url,opt,ms){let ctl=new AbortController();let id=setTimeout(()=>ctl.abort(),ms||9000);try{return await fetch(url,Object.assign({},opt||{},{signal:ctl.signal}))}finally{clearTimeout(id)}}
+async function doh(n,t){try{let r=await fetchT(`https://dns.google/resolve?name=${encodeURIComponent(n)}&type=${t}`);let j=await r.json();return (j.Answer||[]).map(a=>a.data.replace(/^"|"$/g,''))}catch(e){return null}}
+async function getHeaders(host){try{let r=await fetchT('https://api.hackertarget.com/httpheaders/?q='+encodeURIComponent(host),null,12000);let t=await r.text();if(!t||/error|api count/i.test(t.slice(0,80)))return null;let h={};t.split(/\r?\n/).forEach(l=>{let i=l.indexOf(':');if(i>0)h[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});h._status=(t.split(/\r?\n/)[0]||'');return h}catch(e){return null}}
+async function getHTML(host){try{let r=await fetchT('https://api.allorigins.win/raw?url='+encodeURIComponent('https://'+host+'/'),null,14000);if(!r.ok)return null;let t=await r.text();return t&&t.length>50?t:null}catch(e){return null}}
+async function getRDAP(host){try{let r=await fetchT('https://rdap.org/domain/'+host.replace(/^www\./,''),null,12000);if(!r.ok)return null;return await r.json()}catch(e){return null}}
+
+let lastScan=null,autoTimer=null;
+function rowHTML(r){let icon=r.ok===true?'✅':r.ok===false?'❌':r.ok==='mid'?'⚠️':'ℹ️';let cls=r.ok===false?' bad':r.ok==='mid'?' mid':'';return `<div class="row${cls}"><span>${icon} ${esc(r.label)}</span><span>${esc(r.val)}</span></div>`}
+
+async function runChecks(host){
+let rows=[],guide=[],score=0,max=0,partial=false;
+const add=(label,val,ok,pts,fix)=>{rows.push({label,val,ok});if(pts){max+=pts;if(ok===true)score+=pts;else if(ok==='mid')score+=pts/2}if(fix&&(ok===false||ok==='mid'))guide.push(fix)};
+let t0=performance.now(),httpsOk=false;
+try{await fetchT('https://'+host+'/',{mode:'no-cors'},10000);httpsOk=true}catch(e){}
+let ms=Math.round(performance.now()-t0);
+add('🔒 HTTPS',httpsOk?(LANG==='bn'?'পৌঁছানো যাচ্ছে':'Reachable'):(LANG==='bn'?'পৌঁছানো যায়নি':'Unreachable'),httpsOk,12,'HTTPS চালু করো — ফ্রি SSL (Let\u2019s Encrypt) নাও, সব পেজ https-এ রিডাইরেক্ট করো।');
+add('⏱️ '+(LANG==='bn'?'স্পিড (আনুমানিক)':'Speed (approx)'),ms+'ms',ms<1200?true:ms<3000?'mid':false,6,'স্পিড বাড়াও — ছবি ছোট করো, ক্যাশিং/CDN চালু করো।');
+add('⏰ '+(LANG==='bn'?'আপটাইম (এখন)':'Uptime (now)'),httpsOk?'UP':'DOWN',httpsOk,4,'সাইট ডাউন — হোস্টিং/সার্ভার চেক করো।');
+// DNS
+let [a,aaaa,mx,txt,ns,caa,ds]=await Promise.all([doh(host,'A'),doh(host,'AAAA'),doh(host,'MX'),doh(host,'TXT'),doh(host,'NS'),doh(host.replace(/^www\./,''),'CAA'),doh(host.replace(/^www\./,''),'DS')]);
+add('🌐 DNS A',a&&a.length?a.join(', '):(a===null?'চেক ব্যর্থ':'নেই'),!!(a&&a.length),4,'DNS A রেকর্ড সেট করো।');
+add('🌐 IPv6 (AAAA)',aaaa&&aaaa.length?aaaa[0]:'নেই',aaaa&&aaaa.length?true:'mid',2,'IPv6 (AAAA) রেকর্ড যোগ করলে ভালো।');
+add('📬 DNS MX',mx&&mx.length?mx.length+'টা':'নেই',mx&&mx.length?true:'mid',2,'ইমেইল ব্যবহার করলে MX রেকর্ড দাও।');
+add('🧭 Nameserver',ns&&ns.length?ns.slice(0,2).join(', '):'পাওয়া যায়নি',!!(ns&&ns.length),2);
+let spf=!!(txt&&txt.some(x=>x.includes('v=spf1')));
+add('📧 SPF',spf?'আছে':'নেই',spf,5,'SPF TXT রেকর্ড যোগ করো (v=spf1 ...) — ইমেইল স্পুফিং কমবে।');
+let dm=await doh('_dmarc.'+host.replace(/^www\./,''),'TXT');let dmarc=!!(dm&&dm.some(x=>x.includes('v=DMARC1')));
+add('📧 DMARC',dmarc?'আছে':'নেই',dmarc,5,'DMARC রেকর্ড যোগ করো (_dmarc TXT, v=DMARC1; p=none দিয়ে শুরু)।');
+add('🔐 DNSSEC (DS)',ds&&ds.length?'আছে':'নেই',ds&&ds.length?true:'mid',2,'রেজিস্ট্রার থেকে DNSSEC চালু করো।');
+add('📜 CAA',caa&&caa.length?caa[0].slice(0,60):'নেই',caa&&caa.length?true:'mid',2,'CAA রেকর্ড দিয়ে SSL ইস্যু সীমিত করো।');
+// RDAP / WHOIS / expiry
+let rd=await getRDAP(host);
+if(rd){let ev=rd.events||[];let exp=ev.find(e=>e.eventAction==='expiration');let reg=ev.find(e=>e.eventAction==='registration');
+let registrar=((rd.entities||[]).find(e=>(e.roles||[]).includes('registrar'))||{}).handle||'';
+add('📅 '+(LANG==='bn'?'ডোমেইন মেয়াদ':'Domain expiry'),exp?new Date(exp.eventDate).toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB'):'অজানা',exp?(new Date(exp.eventDate)-Date.now()>30*864e5?true:'mid'):'mid',4,'ডোমেইনের মেয়াদ শেষের কাছাকাছি — রিনিউ করো।');
+add('📇 WHOIS',(registrar?'Registrar: '+registrar+' · ':'')+(reg?'তৈরি: '+new Date(reg.eventDate).toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB'):'তথ্য সীমিত'),true,0);
+}else{partial=true;add('📅 '+(LANG==='bn'?'ডোমেইন মেয়াদ':'Domain expiry'),'RDAP থেকে তথ্য পাওয়া যায়নি','mid',0)}
+// Headers via public API
+let hd=await getHeaders(host);
+const SEC=[['strict-transport-security','HSTS'],['content-security-policy','CSP'],['x-frame-options','X-Frame-Options'],['x-content-type-options','X-Content-Type-Options'],['referrer-policy','Referrer-Policy'],['permissions-policy','Permissions-Policy']];
+if(hd){let found=SEC.filter(s=>hd[s[0]]);
+add('🧱 Security Headers',found.length+'/6 — '+(found.map(s=>s[1]).join(', ')||'একটাও নেই'),found.length>=4?true:found.length>=2?'mid':false,12,'Security headers যোগ করো: HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy।');
+add('↪️ '+(LANG==='bn'?'রিডাইরেক্ট / স্ট্যাটাস':'Redirect / Status'),(hd._status||'')+(hd.location?' → '+hd.location:''),true,0);
+let cookie=hd['set-cookie'];
+add('🍪 '+(LANG==='bn'?'কুকি ফ্ল্যাগ':'Cookie flags'),cookie?(/secure/i.test(cookie)?'Secure ':'')+(/httponly/i.test(cookie)?'HttpOnly ':'')+(/samesite/i.test(cookie)?'SameSite':'')||'ফ্ল্যাগ নেই':'Set-Cookie দেখা যায়নি',cookie?(/secure/i.test(cookie)&&/httponly/i.test(cookie)?true:'mid'):'mid',4,'কুকিতে Secure, HttpOnly, SameSite ফ্ল্যাগ দাও।');
+let tech=[];if(hd.server)tech.push(hd.server);if(hd['x-powered-by'])tech.push(hd['x-powered-by']);if(hd['x-generator'])tech.push(hd['x-generator']);
+add('🧩 '+(LANG==='bn'?'টেকনোলজি':'Technology'),tech.join(' · ')||'হেডারে প্রকাশ নেই',true,0);
+let waf=/cloudflare/i.test(hd.server||'')||hd['cf-ray']?'Cloudflare':hd['x-sucuri-id']?'Sucuri':hd['x-amz-cf-id']?'AWS CloudFront/WAF':'শনাক্ত হয়নি';
+add('🛡️ WAF',waf,waf!=='শনাক্ত হয়নি'?true:'mid',3,'WAF/CDN (যেমন Cloudflare ফ্রি) চালু করলে আক্রমণ থেকে সুরক্ষা বাড়ে।');
+let cdn=hd['cf-ray']?'Cloudflare':hd['x-amz-cf-id']?'CloudFront':hd['x-cache']?'Cache/CDN ('+hd['x-cache'].slice(0,30)+')':'শনাক্ত হয়নি';
+add('🚀 CDN',cdn,cdn!=='শনাক্ত হয়নি'?true:'mid',2);
+}else{partial=true;add('🧱 Security Headers','পাবলিক API থেকে পাওয়া যায়নি (আংশিক স্কোর)','mid',0)}
+// HTML via proxy: SEO, mobile, mixed, email, robots/sitemap hints
+let html=await getHTML(host);
+if(html){
+let title=(html.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1]||'';
+let desc=/<meta[^>]+name=["']description["'][^>]+content=["'][^"']+/i.test(html);
+let viewport=/<meta[^>]+name=["']viewport["']/i.test(html);
+let h1c=(html.match(/<h1[\s>]/gi)||[]).length;
+let og=/property=["']og:title["']/i.test(html);
+let seoPts=(title?1:0)+(desc?1:0)+(h1c===1?1:0)+(og?1:0);
+add('📈 SEO',seoPts+'/4 — Title:'+(title?'✓':'✗')+' Desc:'+(desc?'✓':'✗')+' H1:'+h1c+' OG:'+(og?'✓':'✗'),seoPts>=3?true:seoPts>=2?'mid':false,8,'SEO ঠিক করো: title, meta description, একটা H1, Open Graph ট্যাগ দাও।');
+add('📱 '+(LANG==='bn'?'মোবাইল-ফ্রেন্ডলি':'Mobile-friendly'),viewport?'Viewport আছে':'Viewport নেই',viewport,5,'<meta name="viewport"> যোগ করো — ফোনে ঠিকমতো দেখাবে।');
+let mixed=(html.match(/(?:src|href)=["']http:\/\//gi)||[]).length;
+add('🖼️ Mixed Content',mixed?mixed+'টা http রিসোর্স':'নেই',mixed===0,5,'সব রিসোর্স https দিয়ে লোড করো (mixed content সরাও)।');
+let emails=[...new Set((html.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi)||[]))];
+add('📧 '+(LANG==='bn'?'পাবলিক ইমেইল':'Public emails'),emails.length?emails.length+'টা পেজে দেখা যাচ্ছে (স্প্যাম ঝুঁকি)':'দেখা যায়নি',emails.length?'mid':true,2,'পেজে সরাসরি ইমেইল না দিয়ে contact form ব্যবহার করো।');
+}else{partial=true;add('📈 SEO / 📱 Mobile','পেজের HTML পাবলিক প্রক্সি দিয়ে পাওয়া যায়নি (CORS সীমা)','mid',0)}
+// robots + sitemap via proxy
+for(let f of ['robots.txt','sitemap.xml']){try{let r=await fetchT('https://api.allorigins.win/raw?url='+encodeURIComponent('https://'+host+'/'+f),null,10000);let t=r.ok?await r.text():'';let ok=f==='robots.txt'?/user-agent/i.test(t):/<urlset|<sitemapindex/i.test(t);add(f==='robots.txt'?'🤖 robots.txt':'🗺️ sitemap.xml',ok?'আছে':'পাওয়া যায়নি',ok,2,f+' যোগ করো — Google ইনডেক্সিংয়ে সাহায্য করে।')}catch(e){add(f,'চেক ব্যর্থ','mid',0)}}
+// SSL expiry + subdomains count via crt.sh
+try{let r=await fetchT('https://crt.sh/?q='+encodeURIComponent(host.replace(/^www\./,''))+'&output=json',null,14000);let j=r.ok?await r.json():null;
+if(j&&j.length){let latest=j.map(c=>c.not_after).sort().pop();let subs=new Set(j.map(c=>c.name_value).join('\n').split('\n').map(s=>s.trim().toLowerCase()).filter(s=>s&&!s.startsWith('*')));
+add('📅 '+(LANG==='bn'?'SSL মেয়াদ (CT লগ)':'SSL expiry (CT log)'),new Date(latest).toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB'),new Date(latest)>Date.now()?true:false,4,'SSL সার্টিফিকেট রিনিউ করো।');
+add('🔎 '+(LANG==='bn'?'সাবডোমেইন (CT লগ)':'Subdomains (CT log)'),subs.size+'টা পাবলিক লগে',true,0);
+}else add('📅 SSL মেয়াদ','CT লগে পাওয়া যায়নি','mid',0)}catch(e){partial=true;add('📅 SSL মেয়াদ','চেক ব্যর্থ','mid',0)}
+// Blacklist + geo via first A record
+if(a&&a.length&&/^\d+\.\d+\.\d+\.\d+$/.test(a[0])){
+let rev=a[0].split('.').reverse().join('.');
+let bl=await doh(rev+'.zen.spamhaus.org','A');
+add('🚫 '+(LANG==='bn'?'ব্ল্যাকলিস্ট (Spamhaus)':'Blacklist (Spamhaus)'),bl&&bl.length?'তালিকাভুক্ত: '+bl.join(', '):'পরিষ্কার',!(bl&&bl.length),5,'IP Spamhaus-এ তালিকাভুক্ত — delist আবেদন করো ও স্প্যাম উৎস বন্ধ করো।');
+try{let r=await fetchT('https://ipapi.co/'+a[0]+'/json/',null,9000);let j=await r.json();
+add('📍 '+(LANG==='bn'?'সার্ভার লোকেশন':'Server location'),j&&j.country_name?[j.city,j.country_name,j.org].filter(Boolean).join(', '):'পাওয়া যায়নি',true,0)}catch(e){add('📍 সার্ভার লোকেশন','পাওয়া যায়নি','mid',0)}
+}
+// Honest browser limits
+add('🔌 '+(LANG==='bn'?'ওপেন পোর্ট':'Open ports'),LANG==='bn'?'ব্রাউজার থেকে সম্ভব নয় (raw TCP নেই)':'Not possible from browser (no raw TCP)','mid',0);
+add('🔑 '+(LANG==='bn'?'TLS ভার্সন':'TLS version'),LANG==='bn'?'ব্রাউজার JS-এ পাওয়া যায় না':'Not exposed to browser JS','mid',0);
 let pct=max?Math.round(score*100/max):0;
 let grade=pct>=90?'A':pct>=80?'B':pct>=65?'C':pct>=50?'D':'F';
+return {host,rows,guide,pct,grade,partial,t:Date.now()};
+}
+
+async function scan(){
+let host=getHost();if(!host)return;
+let go=document.getElementById('go');go.disabled=true;go.innerHTML='<span class="spin"></span> '+(LANG==='bn'?'স্ক্যান চলছে…':'Scanning…');
+try{
+let res=await runChecks(host);lastScan=res;
 document.getElementById('result').style.display='block';
 document.getElementById('host').textContent='🏆 '+host;
-document.getElementById('grade').textContent='গ্রেড: '+grade+' (ওয়েব, আংশিক স্কোর)';
-document.getElementById('when').textContent=new Date().toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'})+' (ঢাকা)';
-document.getElementById('rows').innerHTML=rows.join('');
+document.getElementById('grade').textContent=(LANG==='bn'?'গ্রেড: ':'Grade: ')+res.grade;
+document.getElementById('when').textContent=new Date().toLocaleString(LANG==='bn'?'bn-BD':'en-GB',{timeZone:'Asia/Dhaka'})+' (Dhaka)';
+document.getElementById('partial').textContent=res.partial?(LANG==='bn'?'⚠️ কিছু চেক পাবলিক API/CORS সীমায় আংশিক — স্কোর সেই অনুযায়ী':'⚠️ Some checks partial due to public API/CORS limits'):'';
+document.getElementById('rows').innerHTML=res.rows.map(rowHTML).join('');
+document.getElementById('guide').innerHTML=res.guide.length?res.guide.map(g=>`<div>🛠️ ${esc(g)}</div>`).join(''):`<div>🎉 ${LANG==='bn'?'সব মূল চেক পাস — ভালো অবস্থা!':'All main checks passed — great!'}</div>`;
 let ring=document.getElementById('ring'),num=document.getElementById('pct'),cur=0;
-let iv=setInterval(()=>{cur+=Math.max(1,Math.round(pct/24));if(cur>=pct){cur=pct;clearInterval(iv)}ring.style.setProperty('--p',cur);num.textContent=cur},28);
+let iv=setInterval(()=>{cur+=Math.max(1,Math.round(res.pct/24));if(cur>=res.pct){cur=res.pct;clearInterval(iv)}ring.style.setProperty('--p',cur);num.textContent=cur},28);
 let h=JSON.parse(localStorage.getItem('history')||'[]');
-h.unshift({host,pct,grade,t:Date.now()});localStorage.setItem('history',JSON.stringify(h.slice(0,50)));
-showHist();
-go.disabled=false;go.textContent='🔍 আবার স্ক্যান করো';
+h.unshift({host,pct:res.pct,grade:res.grade,t:res.t});localStorage.setItem('history',JSON.stringify(h.slice(0,50)));
+showHist();updateFavBtn();
+if('Notification' in window&&Notification.permission==='granted'&&res.pct<50)new Notification('ScanSite: '+host,{body:'Score '+res.pct+'/100 ('+res.grade+')'});
 document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}catch(e){alert(LANG==='bn'?'স্ক্যান ব্যর্থ — ইন্টারনেট চেক করে আবার চেষ্টা করো':'Scan failed — check internet and retry')}
+go.disabled=false;go.innerHTML='🔍 '+(LANG==='bn'?'আবার স্ক্যান করো':'Scan again');
 }
+
+// Export / share / fav / auto / notify
+function exportCSV(){if(!lastScan)return;let csv='ScanSite Report,'+lastScan.host+'\nScore,'+lastScan.pct+'/100,Grade,'+lastScan.grade+'\nCheck,Result\n'+lastScan.rows.map(r=>'"'+r.label.replace(/"/g,'""')+'","'+String(r.val).replace(/"/g,'""')+'"').join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='scansite-'+lastScan.host+'.csv';a.click()}
+function exportPDF(){if(!lastScan)return;let w=window.open('','_blank');if(!w){alert('Popup blocked');return}
+w.document.write('<html><head><title>ScanSite — '+esc(lastScan.host)+'</title><style>body{font-family:sans-serif;padding:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:8px;text-align:left}</style></head><body><h1>🛡️ ScanSite Report</h1><h2>'+esc(lastScan.host)+' — '+lastScan.pct+'/100 (Grade '+lastScan.grade+')</h2><p>'+new Date(lastScan.t).toLocaleString()+' · Public checks only</p><table><tr><th>Check</th><th>Result</th></tr>'+lastScan.rows.map(r=>'<tr><td>'+esc(r.label)+'</td><td>'+esc(r.val)+'</td></tr>').join('')+'</table><h3>Fix Guide</h3><ul>'+lastScan.guide.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul><p>Made by Nayon Ahamed (NayonCodeX) — github.com/NayonCodeX</p><script>print()<\/script></body></html>');w.document.close()}
+async function shareResult(){if(!lastScan)return;let text='🛡️ ScanSite: '+lastScan.host+' — '+lastScan.pct+'/100 (Grade '+lastScan.grade+') https://nayoncodex.github.io/scansite/';
+try{if(navigator.share)await navigator.share({title:'ScanSite',text,url:'https://nayoncodex.github.io/scansite/'});else{await navigator.clipboard.writeText(text);alert(LANG==='bn'?'কপি হয়েছে ✅':'Copied ✅')}}catch(e){}}
+function favs(){return JSON.parse(localStorage.getItem('favs')||'[]')}
+function toggleFav(){if(!lastScan)return;let f=favs();let i=f.indexOf(lastScan.host);if(i>=0)f.splice(i,1);else f.unshift(lastScan.host);localStorage.setItem('favs',JSON.stringify(f.slice(0,20)));showHist();updateFavBtn()}
+function updateFavBtn(){if(lastScan)document.getElementById('favbtn').textContent=(favs().includes(lastScan.host)?'★ ':'⭐ ')+(LANG==='bn'?'ফেভারিট':'Favorite')}
+function toggleAuto(){let b=document.getElementById('autobtn');if(autoTimer){clearInterval(autoTimer);autoTimer=null;b.textContent='🔁 '+(LANG==='bn'?'অটো রি-স্ক্যান (১০ মিনিট)':'Auto rescan (10 min)')}else{autoTimer=setInterval(scan,600000);b.textContent='⏸️ '+(LANG==='bn'?'অটো বন্ধ করো':'Stop auto');alert(LANG==='bn'?'প্রতি ১০ মিনিটে অটো রি-স্ক্যান চালু (পেজ খোলা থাকলে)':'Auto rescan every 10 min while page open')}}
+async function enableNotify(){if(!('Notification' in window)){alert('Notification supported নয়');return}let p=await Notification.requestPermission();alert(p==='granted'?(LANG==='bn'?'নোটিফিকেশন চালু ✅ কম স্কোরে জানাবো':'Notifications on ✅'):(LANG==='bn'?'অনুমতি পাওয়া যায়নি':'Permission not granted'))}
+
+// History + graph
 function showHist(){
-let h=JSON.parse(localStorage.getItem('history')||'[]');
-if(!h.length)return;
+let h=JSON.parse(localStorage.getItem('history')||'[]'),f=favs();
+if(!h.length&&!f.length)return;
 document.getElementById('histcard').style.display='block';
-document.getElementById('hist').innerHTML=h.slice(0,8).map(x=>`<div onclick="document.getElementById('u').value='${x.host}';scan()"><span>${x.host}</span><span>${x.pct}/100 · ${x.grade}</span></div>`).join('');
+document.getElementById('favs').innerHTML=f.map(x=>`<div onclick="document.getElementById('u').value='${esc(x)}';scan()"><span>⭐ ${esc(x)}</span><span>scan ▶</span></div>`).join('');
+document.getElementById('hist').innerHTML=h.slice(0,10).map(x=>`<div onclick="document.getElementById('u').value='${esc(x.host)}';scan()"><span>${esc(x.host)}</span><span>${x.pct}/100 · ${esc(x.grade)}</span></div>`).join('');
+let c=document.getElementById('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+let pts=h.slice(0,20).reverse();if(pts.length<2){x.fillStyle='#00ff66';x.font='15px monospace';x.fillText(LANG==='bn'?'গ্রাফের জন্য অন্তত ২টা স্ক্যান লাগবে':'Need at least 2 scans for graph',16,40);return}
+x.strokeStyle='#00ff66';x.lineWidth=3;x.beginPath();
+pts.forEach((p,i)=>{let px=30+i*(c.width-60)/(pts.length-1),py=130-p.pct*1.1;i?x.lineTo(px,py):x.moveTo(px,py)});
+x.stroke();x.fillStyle='#00e5ff';
+pts.forEach((p,i)=>{let px=30+i*(c.width-60)/(pts.length-1),py=130-p.pct*1.1;x.beginPath();x.arc(px,py,5,0,7);x.fill();x.font='12px monospace';x.fillText(p.pct,px-8,py-10)});
 }
+function clearHist(){localStorage.removeItem('history');document.getElementById('hist').innerHTML='';showHist()}
 showHist();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+// Standalone tools
+async function toolDNS(){let host=getHost();if(!host)return;let out=document.getElementById('out-dns');out.textContent='⏳…';
+let types=['A','AAAA','MX','TXT','NS','CNAME','SOA','CAA'];let lines=[];
+for(let t of types){let r=await doh(host,t);lines.push('<b>'+t+':</b> '+(r&&r.length?esc(r.join('<br>')):'—'))}
+out.innerHTML=lines.join('<br>')}
+async function toolWHOIS(){let host=getHost();if(!host)return;let out=document.getElementById('out-whois');out.textContent='⏳…';
+let rd=await getRDAP(host);if(!rd){out.textContent='RDAP থেকে তথ্য পাওয়া যায়নি';return}
+let ev=rd.events||[];let f=a=>{let e=ev.find(x=>x.eventAction===a);return e?new Date(e.eventDate).toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB'):'—'};
+let registrar=((rd.entities||[]).find(e=>(e.roles||[]).includes('registrar'))||{}).handle||'—';
+out.innerHTML='Domain: '+esc(rd.ldhName||host)+'<br>Registrar: '+esc(registrar)+'<br>তৈরি: '+f('registration')+'<br>মেয়াদ শেষ: '+f('expiration')+'<br>Status: '+esc((rd.status||[]).join(', ')||'—')+'<br>Nameservers: '+esc((rd.nameservers||[]).map(n=>n.ldhName).join(', ')||'—')}
+async function toolSubs(){let host=getHost();if(!host)return;let out=document.getElementById('out-subs');out.textContent='⏳…';
+try{let r=await fetchT('https://crt.sh/?q=%25.'+encodeURIComponent(host.replace(/^www\./,''))+'&output=json',null,16000);let j=r.ok?await r.json():null;
+if(!j||!j.length){out.textContent='CT লগে সাবডোমেইন পাওয়া যায়নি';return}
+let subs=[...new Set(j.map(c=>c.name_value).join('\n').split('\n').map(s=>s.trim().toLowerCase()).filter(s=>s&&!s.startsWith('*')))].sort();
+out.innerHTML='<b>'+subs.length+'টা:</b><br>'+subs.slice(0,60).map(esc).join('<br>')+(subs.length>60?'<br>…আরও '+(subs.length-60)+'টা':'')}catch(e){out.textContent='চেক ব্যর্থ — আবার চেষ্টা করো'}}
+async function toolBlacklist(){let host=getHost();if(!host)return;let out=document.getElementById('out-bl');out.textContent='⏳…';
+let a=await doh(host,'A');if(!a||!a.length){out.textContent='A রেকর্ড পাওয়া যায়নি';return}
+let rev=a[0].split('.').reverse().join('.');let bl=await doh(rev+'.zen.spamhaus.org','A');
+out.innerHTML='IP: '+esc(a[0])+'<br>'+(bl&&bl.length?'❌ Spamhaus তালিকাভুক্ত: '+esc(bl.join(', ')):'✅ Spamhaus-এ পরিষ্কার')}
+async function toolGeo(){let host=getHost();if(!host)return;let out=document.getElementById('out-geo');out.textContent='⏳…';
+let a=await doh(host,'A');if(!a||!a.length){out.textContent='A রেকর্ড পাওয়া যায়নি';return}
+try{let r=await fetchT('https://ipapi.co/'+a[0]+'/json/',null,9000);let j=await r.json();
+out.innerHTML='IP: '+esc(a[0])+'<br>'+esc([j.city,j.region,j.country_name].filter(Boolean).join(', ')||'লোকেশন পাওয়া যায়নি')+'<br>ISP/Org: '+esc(j.org||'—')}catch(e){out.textContent='চেক ব্যর্থ'}}
+async function toolCompare(){let h1=getHost();if(!h1)return;let h2=cleanHost(document.getElementById('cmp2').value);
+if(!h2||!h2.includes('.')){alert(LANG==='bn'?'দ্বিতীয় সাইটের ঠিকানা দাও':'Enter second site');return}
+let out=document.getElementById('out-cmp');out.textContent='⏳ দুই সাইট স্ক্যান চলছে…';
+let [r1,r2]=await Promise.all([runChecks(h1),runChecks(h2)]);
+out.innerHTML='🏆 '+esc(h1)+': <b>'+r1.pct+'/100 ('+r1.grade+')</b><br>🏆 '+esc(h2)+': <b>'+r2.pct+'/100 ('+r2.grade+')</b><br>'+(r1.pct===r2.pct?'🤝 সমান':('🥇 এগিয়ে: '+esc(r1.pct>r2.pct?h1:h2)))}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
