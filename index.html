@@ -1,20 +1,184 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScanSite - Free Website Security Scanner App by Nayon Ahamed (NayonCodeX)</title>
-<meta name="description" content="ScanSite - Free Website Security Scanner App by Nayon Ahamed (NayonCodeX) | SSL, Headers, DNS, SEO Score">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScanSite — Free Website Security Scanner by Nayon Ahamed (NayonCodeX)</title>
+<meta name="description" content="ScanSite: free website security scanner app by Nayon Ahamed (NayonCodeX). Check HTTPS, SSL, security headers, DNS, SPF/DMARC, SEO score, domain expiry — 40 features, Bangla + English.">
+<meta name="keywords" content="ScanSite, website security scanner, SSL checker, security headers, DNS lookup, SEO score, Nayon Ahamed, NayonCodeX">
 <meta name="author" content="Nayon Ahamed (NayonCodeX)">
-<meta name="keywords" content="website security, security scanner, ssl checker, kotlin, android, nayoncodex, nayon ahamed">
-<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:820px;margin:0 auto;padding:64px 24px;text-align:center}h1{font-size:52px;margin:0 0 12px}.tag{font-size:20px;color:#94a3b8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:40px 0}.card{background:#1e293b;border-radius:16px;padding:22px}a.btn{display:inline-block;background:#22c55e;color:#052e16;font-weight:700;padding:14px 24px;border-radius:12px;text-decoration:none;margin:6px}a.alt{background:#334155;color:#fff}</style>
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ScanSite — Free Website Security Scanner">
+<meta property="og:description" content="40-feature website security scanner by Nayon Ahamed (NayonCodeX). SSL, headers, DNS, SEO score.">
+<meta property="og:url" content="https://nayoncodex.github.io/scansite/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://nayoncodex.github.io/scansite/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#070d1d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScanSite","applicationCategory":"SecurityApplication","operatingSystem":"Android, Web","author":{"@type":"Person","name":"Nayon Ahamed","url":"https://github.com/NayonCodeX"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070d1d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#eef4ff;--mut:#9db4d8;--grn:#22c55e;--cyn:#22d3ee;--vio:#8b5cf6}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(900px 500px at 80% -10%,rgba(34,211,238,.18),transparent 60%),radial-gradient(800px 500px at 0% 10%,rgba(139,92,246,.20),transparent 60%),var(--bg);color:var(--txt);min-height:100vh;padding:18px 14px 40px}
+body.light{--bg:#eef3fb;--card:rgba(255,255,255,.75);--line:rgba(15,35,70,.12);--txt:#10203a;--mut:#4a648c;background:radial-gradient(900px 500px at 80% -10%,rgba(34,211,238,.25),transparent 60%),#eef3fb}
+main{max-width:820px;margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 18px}
+.logo{font-weight:900;font-size:22px;letter-spacing:.3px}
+.logo span{background:linear-gradient(90deg,var(--cyn),var(--grn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:9px 13px;cursor:pointer;font-size:15px}
+.hero{text-align:center;padding:26px 10px 8px;animation:up .6s ease both}
+.hero .shield{font-size:58px;filter:drop-shadow(0 8px 24px rgba(34,197,94,.45));animation:float 3.5s ease-in-out infinite}
+h1{font-size:clamp(34px,8vw,54px);font-weight:900;line-height:1.1;margin:10px 0}
+h1 .g{background:linear-gradient(90deg,var(--cyn),var(--grn),#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:16px;line-height:1.65;max-width:620px;margin:auto}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;backdrop-filter:blur(10px);box-shadow:0 18px 44px rgba(0,0,0,.28);animation:up .6s ease both}
+.scanrow{display:flex;gap:10px;flex-wrap:wrap}
+.scanrow input{flex:1;min-width:210px;padding:16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--txt);font-size:16px;outline:none}
+body.light .scanrow input{background:#fff}
+.scanrow input:focus{border-color:var(--grn);box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.btn{border:0;cursor:pointer;border-radius:14px;padding:16px 24px;font-size:16px;font-weight:800;color:#04120a;background:linear-gradient(90deg,var(--grn),#a3e635);box-shadow:0 10px 26px rgba(34,197,94,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6}
+.note{color:var(--mut);font-size:13.5px;line-height:1.6;margin-top:12px}
+#result{display:none}
+.scorewrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--grn) calc(var(--p)*1%),rgba(255,255,255,.10) 0);box-shadow:0 0 34px rgba(34,197,94,.35)}
+.ring i{width:102px;height:102px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;text-align:center}
+.ring b{font-size:32px;display:block;line-height:1}
+.ring small{color:var(--mut);font-size:12px}
+.grade{font-size:15px;color:var(--mut);line-height:1.7}
+.grade b{color:var(--txt);font-size:19px}
+.rows{margin-top:16px;display:grid;gap:9px}
+.row{display:flex;justify-content:space-between;gap:12px;background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:13px;padding:12px 15px;font-size:14.5px;animation:up .45s ease both}
+body.light .row{background:rgba(255,255,255,.7)}
+.row span:last-child{color:var(--mut);text-align:right;word-break:break-all}
+h2{font-size:23px;margin-bottom:6px}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin-top:14px}
+.feat{background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;line-height:1.5;transition:transform .15s}
+body.light .feat{background:rgba(255,255,255,.7)}
+.feat:hover{transform:translateY(-3px)}
+.feat .e{font-size:24px;display:block;margin-bottom:7px}
+.feat small{color:var(--mut);display:block;margin-top:3px}
+.dl{text-align:center}
+.dl .btn{display:inline-block;text-decoration:none;margin-top:12px}
+a{color:var(--cyn)}
+.hist{display:grid;gap:8px;margin-top:12px}
+.hist div{display:flex;justify-content:space-between;background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;cursor:pointer}
+body.light .hist div{background:rgba(255,255,255,.7)}
+footer{text-align:center;color:var(--mut);font-size:14px;line-height:1.9;padding:14px 0 4px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:560px){.card{padding:17px}.btn{width:100%}.scorewrap{justify-content:center;text-align:center}}
+</style>
 </head>
-<body><main>
-<h1>ScanSite</h1>
-<p class="tag">Free Website Security Scanner App by <strong>Nayon Ahamed (NayonCodeX)</strong></p>
-<p>Check SSL certificates, security headers, DNS records and SEO score for any website - fast and free.</p>
-<div class="grid"><div class="card"><h3>SSL Checker</h3></div><div class="card"><h3>Security Headers</h3></div><div class="card"><h3>DNS Lookup</h3></div><div class="card"><h3>SEO Score</h3></div></div>
-<a class="btn" href="https://github.com/NayonCodeX/scansite/releases/tag/v1.0.0">Download v1.0.0</a>
-<a class="btn alt" href="https://github.com/NayonCodeX/scansite">GitHub Repository</a>
-<p style="color:#64748b;margin-top:48px">Made with Kotlin for Android by Nayon Ahamed - NayonCodeX</p>
-</main></body></html>
+<body>
+<main>
+<nav><div class="logo">🛡️ Scan<span>Site</span></div>
+<button class="iconbtn" onclick="document.body.classList.toggle('light')" aria-label="Theme">🌙 / ☀️</button></nav>
+
+<section class="hero">
+<div class="shield">🛡️</div>
+<h1>তোমার ওয়েবসাইট<br><span class="g">কতটা নিরাপদ?</span></h1>
+<p class="sub">নিজের ওয়েবসাইটের পাবলিক সিকিউরিটি চেক করো এক ক্লিকে — SSL, Headers, DNS, SEO স্কোরসহ <b>৪০টা ফিচার</b>।<br>Free Website Security Scanner — Bangla + English.</p>
+<div class="badges"><span class="badge">🔒 SSL Checker</span><span class="badge">🧱 Security Headers</span><span class="badge">🌐 DNS Lookup</span><span class="badge">📈 SEO Score</span><span class="badge">🆓 সম্পূর্ণ ফ্রি</span></div>
+</section>
+
+<section class="card">
+<div class="scanrow">
+<input id="u" placeholder="তোমার সাইটের ঠিকানা — example.com" autocomplete="off" onkeydown="if(event.key==='Enter')scan()">
+<button class="btn" id="go" onclick="scan()">🔍 স্ক্যান করো</button>
+</div>
+<p class="note">⚠️ শুধু নিজের / অনুমতিপ্রাপ্ত সাইট স্ক্যান করো। বাইরে থেকে পাবলিক তথ্যই দেখা যায় — সার্ভারের ভিতরের দুর্বলতা ধরা যায় না। কোনো ভুয়া ডেটা দেখানো হয় না।</p>
+<div id="result">
+<div class="scorewrap" style="margin-top:20px">
+<div class="ring" id="ring" style="--p:0"><i><span><b id="pct">0</b><small>/ 100 স্কোর</small></span></i></div>
+<div class="grade"><b id="host"></b><br><span id="grade"></span><br><span id="when"></span></div>
+</div>
+<div class="rows" id="rows"></div>
+<p class="note">ওয়েব সংস্করণে ব্রাউজারের CORS সীমার কারণে কিছু চেক আংশিক — পূর্ণ ৪০ ফিচারের জন্য Android অ্যাপ ব্যবহার করো।</p>
+</div>
+</section>
+
+<section class="card">
+<h2>✨ ৪০টা ফিচার</h2>
+<p class="note">Android অ্যাপে সবগুলো, ওয়েবে মূল চেকগুলো।</p>
+<div class="feats" id="feats"></div>
+</section>
+
+<section class="card dl">
+<h2>📱 Android অ্যাপ ডাউনলোড</h2>
+<p class="note">পূর্ণ ৪০ ফিচার, PDF/CSV রিপোর্ট, হিস্ট্রি, নোটিফিকেশন — সব ফোনেই।</p>
+<a class="btn" href="https://github.com/NayonCodeX/scansite/releases/tag/v1.0.0">⬇️ Download v1.0.0</a>
+</section>
+
+<section class="card" id="histcard" style="display:none">
+<h2>🕘 আগের স্ক্যান</h2>
+<div class="hist" id="hist"></div>
+</section>
+
+<footer>
+<b>About / Credit</b><br>
+Made by <b style="color:var(--txt)">Nayon Ahamed (NayonCodeX)</b><br>
+GitHub: <a href="https://github.com/NayonCodeX">github.com/NayonCodeX</a> ·
+Facebook: <a href="https://www.facebook.com/NayonAhamedOfficial">facebook.com/NayonAhamedOfficial</a><br>
+ScanSite v1.0.0 · শুধু নিজের সাইটের সুরক্ষা যাচাইয়ের জন্য
+</footer>
+</main>
+<script>
+const F=[["🔒","HTTPS / SSL","সার্টিফিকেট ও মেয়াদ"],["🧱","Security Headers","৬টা হেডার চেক"],["🏆","স্কোর ও গ্রেড","0–100, A–F"],["📅","ডোমেইন মেয়াদ","RDAP / WHOIS"],["🌐","DNS রেকর্ড","A, TXT, MX"],["📧","SPF / DMARC","ইমেইল সিকিউরিটি"],["📈","SEO স্কোর","মেটা ও টাইটেল"],["⚡","স্পিড চেক","রেসপন্স টাইম"],["🍪","কুকি সিকিউরিটি","Secure / HttpOnly"],["↪️","রিডাইরেক্ট চেইন","লুপ ধরা"],["📱","মোবাইল-ফ্রেন্ডলি","Viewport চেক"],["🚫","ব্ল্যাকলিস্ট","Spamhaus চেক"],["🛡️","WAF / CDN","ডিটেকশন"],["🔌","ওপেন পোর্ট","শুধু নিজের সাইট"],["📄","PDF / CSV রিপোর্ট","ডাউনলোড"],["⚖️","সাইট তুলনা","দুই সাইট পাশাপাশি"],["🕘","হিস্ট্রি ও ফেভারিট","সেভ করা স্ক্যান"],["🔔","নোটিফিকেশন","মেয়াদ অ্যালার্ট"],["🌙","ডার্ক / লাইট","থিম"],["🇧🇩","বাংলা / English","দুই ভাষা"]];
+document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat"><span class="e">${f[0]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');
+async function doh(n,t){try{let r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(n)}&type=${t}`);let j=await r.json();return (j.Answer||[]).map(a=>a.data)}catch(e){return[]}}
+function row(icon,label,val,ok){return `<div class="row"><span>${ok===true?'✅':ok===false?'❌':icon} ${label}</span><span>${val}</span></div>`}
+async function scan(){
+let host=document.getElementById('u').value.trim().replace(/^https?:\/\//,'').split('/')[0].toLowerCase();
+let go=document.getElementById('go');
+if(!host||!host.includes('.')){alert('সঠিক সাইটের ঠিকানা দাও — যেমন example.com');return}
+go.disabled=true;go.innerHTML='<span class="spin"></span> স্ক্যান চলছে…';
+let rows=[],score=0,max=0;
+let t0=performance.now();
+try{await fetch('https://'+host,{mode:'no-cors'});rows.push(row('🔒','HTTPS','পৌঁছানো যাচ্ছে',true));score+=10}
+catch(e){rows.push(row('🔒','HTTPS','পৌঁছানো যায়নি',false))}max+=10;
+rows.push(row('⏱️','Speed',Math.round(performance.now()-t0)+'ms (আনুমানিক)'));
+let a=await doh(host,'A');rows.push(row('🌐','DNS A',a.join(', ')||'নেই',!!a.length));if(a.length)score+=3;max+=3;
+let mx=await doh(host,'MX');rows.push(row('📬','DNS MX',mx.length?mx.length+'টা রেকর্ড':'নেই'));
+let txt=await doh(host,'TXT');let spf=txt.some(x=>x.includes('v=spf1'));
+rows.push(row('📧','SPF',spf?'আছে':'নেই',spf));if(spf)score+=3;max+=3;
+let dm=await doh('_dmarc.'+host,'TXT');let d=dm.some(x=>x.includes('v=DMARC1'));
+rows.push(row('📧','DMARC',d?'আছে':'নেই',d));if(d)score+=3;max+=3;
+try{let r=await fetch('https://rdap.org/domain/'+host.replace(/^www\./,''));let j=await r.json();
+let exp=(j.events||[]).find(e=>e.eventAction==='expiration');
+rows.push(row('📅','Domain expiry',exp?new Date(exp.eventDate).toLocaleDateString('bn-BD'):'অজানা'))}
+catch(e){rows.push(row('📅','Domain expiry','তথ্য পাওয়া যায়নি'))}
+let pct=max?Math.round(score*100/max):0;
+let grade=pct>=90?'A':pct>=80?'B':pct>=65?'C':pct>=50?'D':'F';
+document.getElementById('result').style.display='block';
+document.getElementById('host').textContent='🏆 '+host;
+document.getElementById('grade').textContent='গ্রেড: '+grade+' (ওয়েব, আংশিক স্কোর)';
+document.getElementById('when').textContent=new Date().toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'})+' (ঢাকা)';
+document.getElementById('rows').innerHTML=rows.join('');
+let ring=document.getElementById('ring'),num=document.getElementById('pct'),cur=0;
+let iv=setInterval(()=>{cur+=Math.max(1,Math.round(pct/24));if(cur>=pct){cur=pct;clearInterval(iv)}ring.style.setProperty('--p',cur);num.textContent=cur},28);
+let h=JSON.parse(localStorage.getItem('history')||'[]');
+h.unshift({host,pct,grade,t:Date.now()});localStorage.setItem('history',JSON.stringify(h.slice(0,50)));
+showHist();
+go.disabled=false;go.textContent='🔍 আবার স্ক্যান করো';
+document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function showHist(){
+let h=JSON.parse(localStorage.getItem('history')||'[]');
+if(!h.length)return;
+document.getElementById('histcard').style.display='block';
+document.getElementById('hist').innerHTML=h.slice(0,8).map(x=>`<div onclick="document.getElementById('u').value='${x.host}';scan()"><span>${x.host}</span><span>${x.pct}/100 · ${x.grade}</span></div>`).join('');
+}
+showHist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
