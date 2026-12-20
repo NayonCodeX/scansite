@@ -14,9 +14,12 @@
 <meta property="og:url" content="https://nayoncodex.github.io/scansite/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://nayoncodex.github.io/scansite/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
 <meta http-equiv="Cache-Control" content="no-cache">
-<!-- ScanSite Website v2.2 cache-bust 20261218 -->
+<!-- ScanSite Website v2.3 PWA cache-bust 20261220 -->
 <meta name="theme-color" content="#010402">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ScanSite","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://nayoncodex.github.io/scansite/","author":{"@type":"Person","name":"Nayon Ahamed","url":"https://github.com/NayonCodeX"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
@@ -409,7 +412,7 @@ let out=document.getElementById('out-cmp');out.textContent='⏳ দুই সা
 let [r1,r2]=await Promise.all([runChecks(h1),runChecks(h2)]);
 out.innerHTML='🏆 '+esc(h1)+': <b>'+r1.pct+'/100 ('+r1.grade+')</b><br>🏆 '+esc(h2)+': <b>'+r2.pct+'/100 ('+r2.grade+')</b><br>'+(r1.pct===r2.pct?'🤝 সমান':('🥇 এগিয়ে: '+esc(r1.pct>r2.pct?h1:h2)))}
 
-if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
